@@ -3,32 +3,27 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class User_model extends CI_Model {
 
-    public function __construct()
-    {
-        parent::__construct();
-        $this->load->database();
+    // Ambil data user beserta role-nya
+    public function get_user_by_username($username) {
+        $this->db->where('username', $username);
+        $result = $this->db->get('users');
+        return $result->row(); // Mengembalikan object user
     }
 
-    public function get_user_by_username($username)
+    /**
+     * FUNGSI INI ADALAH YANG HILANG (TAMBAHKAN INI)
+     * Bertanggung jawab untuk menyimpan data user baru ke database.
+     * * @param string $username
+     * @param string $password
+     * @return bool
+     */
+    public function insert_user($username, $password) 
     {
-        return $this->db->get_where('users', ['username' => $username])->row();
-    }
-
-    public function insert_user($username, $password)
-    {
-        $data = [
+        $data = array(
             'username' => $username,
-            'password' => password_hash($password, PASSWORD_DEFAULT)
-        ];
-        return $this->db->insert('users', $data);
-    }
+            'password' => md5($password) 
+        );
 
-    public function verify_user($username, $password)
-    {
-        $user = $this->get_user_by_username($username);
-        if ($user && password_verify($password, $user->password)) {
-            return $user;
-        }
-        return false;
+        return $this->db->insert('users', $data);
     }
 }
