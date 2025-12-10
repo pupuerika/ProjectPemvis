@@ -21,7 +21,11 @@ class User_model extends CI_Model {
     {
         $data = array(
             'username' => $username,
-            'password' => md5($password) 
+            // GANTI baris md5 di bawah ini:
+            // 'password' => md5($password) 
+            
+            // MENJADI password_hash seperti ini:
+            'password' => password_hash($password, PASSWORD_DEFAULT) 
         );
 
         return $this->db->insert('users', $data);
